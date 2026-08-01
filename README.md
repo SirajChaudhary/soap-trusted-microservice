@@ -1107,7 +1107,7 @@ Publish SOAP Endpoint
 
 ---
 
-# How to Run the Project
+# How to Run this Project
 
 ### Step 1: Clone the Project
 
@@ -1157,6 +1157,8 @@ WSDL endpoint:
 http://localhost:8080/services/bank-account?wsdl
 ```
 
+<img width="3840" height="2078" alt="image" src="https://github.com/user-attachments/assets/53b59167-e4ca-4174-b662-d039572950f7" />
+
 ### Step 5: Import WSDL into SoapUI
 
 1. Open SoapUI.
@@ -1189,12 +1191,49 @@ BankAccountService
 Open the required operation in SoapUI, provide the request values, and submit the request.
 
 - **CreateAccount** - Creates a new bank account.
+
+<img width="3840" height="2028" alt="image" src="https://github.com/user-attachments/assets/3625c5e3-75ce-4ade-8911-972ce7bc56e9" />
+<br /><br /><br />
+
 - **GetAccount** - Retrieves an account by account number.
+
+<img width="3840" height="2030" alt="image" src="https://github.com/user-attachments/assets/29a7b5ed-0bf0-4cae-9597-7e80acde2aa7" />
+<br /><br /><br />
+
 - **UpdateAccount** - Updates an existing account.
+
+<img width="3840" height="2028" alt="image" src="https://github.com/user-attachments/assets/7a7368fe-37ed-478b-8564-a7aecd842451" />
+<br /><br /><br />
+
 - **CloseAccount** - Closes an existing account.
+
+<img width="3840" height="2026" alt="image" src="https://github.com/user-attachments/assets/b70132a1-2615-4614-985d-10a9209dddd8" />
+<br /><br /><br />
+
 - **SearchAccounts** - Searches accounts by customer ID and/or account type.
+
+<img width="3840" height="2024" alt="image" src="https://github.com/user-attachments/assets/03df09d1-7c8e-4460-b356-4fdd0b76945a" />
+<br /><br />
+
+As both fields have minOccurs="0" in your XSD, you can also search only by customer ID:
+
+<img width="3840" height="2030" alt="image" src="https://github.com/user-attachments/assets/f1999532-686a-4e9b-9950-059b494e7dfd" />
+<br /><br />
+
+Or you can search only by account type:
+
+<img width="3840" height="2026" alt="image" src="https://github.com/user-attachments/assets/706859e8-4c04-40a2-bc80-8d56df941f1a" />
+<br /><br />
+
+An empty request returns all accounts according to your current implementation:
+
+<img width="3840" height="2028" alt="image" src="https://github.com/user-attachments/assets/260695ea-046e-4789-b874-35ec71a132f5" />
+<br /><br /><br />
+
 - **GetAccountBalance** - Retrieves account balance and currency.
 
+<img width="3840" height="2024" alt="image" src="https://github.com/user-attachments/assets/5a191c55-0acb-41ca-adca-dc2be322af72" />
+  
 ---
 
 # SOAP Fault
@@ -1255,6 +1294,8 @@ Example:
     </detail>
 </soap:Fault>
 ```
+
+<img width="3840" height="2026" alt="image" src="https://github.com/user-attachments/assets/ea6720e3-1ea5-48f7-8346-6e55feded762" />
 
 Defining faults in the WSDL/XSD keeps the error response part of the SOAP service contract.
 
