@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<wsdl:definitions
+        xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+        xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+        xmlns:xs="http://www.w3.org/2001/XMLSchema"
+        xmlns:tns="http://www.sirajchaudhary.com/banking/account"
+        targetNamespace="http://www.sirajchaudhary.com/banking/account"
+        name="BankAccountService">
+
+    <!-- ==================== Types ==================== -->
+
+    <wsdl:types>
+        <xs:schema>
+            <xs:import
+                    namespace="http://www.sirajchaudhary.com/banking/account"
+                    schemaLocation="bank-account.xsd"/>
+        </xs:schema>
+    </wsdl:types>
+
+
+    <!-- ==================== Messages ==================== -->
+
+    <!-- Create Account -->
+
+    <wsdl:message name="CreateAccountRequest">
+        <wsdl:part
+                name="parameters"
+                element="tns:CreateAccountRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="CreateAccountResponse">
+        <wsdl:part
+                name="parameters"
+                element="tns:CreateAccountResponse"/>
+    </wsdl:message>
+
+
+    <!-- Get Account -->
+
+    <wsdl:message name="GetAccountRequest">
+        <wsdl:part
+                name="parameters"
+                element="tns:GetAccountRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="GetAccountResponse">
+        <wsdl:part
+                name="parameters"
+                element="tns:GetAccountResponse"/>
+    </wsdl:message>
+
+
+    <!-- Update Account -->
+
+    <wsdl:message name="UpdateAccountRequest">
+        <wsdl:part
+                name="parameters"
+                element="tns:UpdateAccountRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="UpdateAccountResponse">
+        <wsdl:part
+                name="parameters"
+                element="tns:UpdateAccountResponse"/>
+    </wsdl:message>
+
+
+    <!-- Close Account -->
+
+    <wsdl:message name="CloseAccountRequest">
+        <wsdl:part
+                name="parameters"
+                element="tns:CloseAccountRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="CloseAccountResponse">
+        <wsdl:part
+                name="parameters"
+                element="tns:CloseAccountResponse"/>
+    </wsdl:message>
+
+
+    <!-- Search Accounts -->
+
+    <wsdl:message name="SearchAccountsRequest">
+        <wsdl:part
+                name="parameters"
+                element="tns:SearchAccountsRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="SearchAccountsResponse">
+        <wsdl:part
+                name="parameters"
+                element="tns:SearchAccountsResponse"/>
+    </wsdl:message>
+
+
+    <!-- Get Account Balance -->
+
+    <wsdl:message name="GetAccountBalanceRequest">
+        <wsdl:part
+                name="parameters"
+                element="tns:GetAccountBalanceRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="GetAccountBalanceResponse">
+        <wsdl:part
+                name="parameters"
+                element="tns:GetAccountBalanceResponse"/>
+    </wsdl:message>
+
+
+    <!-- Account Not Found Fault -->
+
+    <wsdl:message name="AccountNotFoundFault">
+        <wsdl:part
+                name="fault"
+                element="tns:AccountNotFoundFault"/>
+    </wsdl:message>
+
+
+    <!-- ==================== Port Type ==================== -->
+
+    <wsdl:portType name="BankAccountPortType">
+
+        <wsdl:operation name="CreateAccount">
+            <wsdl:input message="tns:CreateAccountRequest"/>
+            <wsdl:output message="tns:CreateAccountResponse"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="GetAccount">
+            <wsdl:input message="tns:GetAccountRequest"/>
+            <wsdl:output message="tns:GetAccountResponse"/>
+            <wsdl:fault
+                    name="AccountNotFoundFault"
+                    message="tns:AccountNotFoundFault"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="UpdateAccount">
+            <wsdl:input message="tns:UpdateAccountRequest"/>
+            <wsdl:output message="tns:UpdateAccountResponse"/>
+            <wsdl:fault
+                    name="AccountNotFoundFault"
+                    message="tns:AccountNotFoundFault"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="CloseAccount">
+            <wsdl:input message="tns:CloseAccountRequest"/>
+            <wsdl:output message="tns:CloseAccountResponse"/>
+            <wsdl:fault
+                    name="AccountNotFoundFault"
+                    message="tns:AccountNotFoundFault"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="SearchAccounts">
+            <wsdl:input message="tns:SearchAccountsRequest"/>
+            <wsdl:output message="tns:SearchAccountsResponse"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="GetAccountBalance">
+            <wsdl:input message="tns:GetAccountBalanceRequest"/>
+            <wsdl:output message="tns:GetAccountBalanceResponse"/>
+            <wsdl:fault
+                    name="AccountNotFoundFault"
+                    message="tns:AccountNotFoundFault"/>
+        </wsdl:operation>
+
+    </wsdl:portType>
+
+
+    <!-- ==================== Binding ==================== -->
+
+    <wsdl:binding
+            name="BankAccountSoapBinding"
+            type="tns:BankAccountPortType">
+
+        <soap:binding
+                style="document"
+                transport="http://schemas.xmlsoap.org/soap/http"/>
+
+
+        <!-- Create Account -->
+
+        <wsdl:operation name="CreateAccount">
+            <soap:operation soapAction="CreateAccount"/>
+
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+
+        <!-- Get Account -->
+
+        <wsdl:operation name="GetAccount">
+            <soap:operation soapAction="GetAccount"/>
+
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+
+            <wsdl:fault name="AccountNotFoundFault">
+                <soap:fault
+                        name="AccountNotFoundFault"
+                        use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+
+
+        <!-- Update Account -->
+
+        <wsdl:operation name="UpdateAccount">
+            <soap:operation soapAction="UpdateAccount"/>
+
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+
+            <wsdl:fault name="AccountNotFoundFault">
+                <soap:fault
+                        name="AccountNotFoundFault"
+                        use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+
+
+        <!-- Close Account -->
+
+        <wsdl:operation name="CloseAccount">
+            <soap:operation soapAction="CloseAccount"/>
+
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+
+            <wsdl:fault name="AccountNotFoundFault">
+                <soap:fault
+                        name="AccountNotFoundFault"
+                        use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+
+
+        <!-- Search Accounts -->
+
+        <wsdl:operation name="SearchAccounts">
+            <soap:operation soapAction="SearchAccounts"/>
+
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+
+        <!-- Get Account Balance -->
+
+        <wsdl:operation name="GetAccountBalance">
+            <soap:operation soapAction="GetAccountBalance"/>
+
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+
+            <wsdl:fault name="AccountNotFoundFault">
+                <soap:fault
+                        name="AccountNotFoundFault"
+                        use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+
+    </wsdl:binding>
+
+
+    <!-- ==================== Service ==================== -->
+
+    <wsdl:service name="BankAccountService">
+
+        <wsdl:port
+                name="BankAccountPort"
+                binding="tns:BankAccountSoapBinding">
+
+            <soap:address
+                    location="http://localhost:8080/services/bank-account"/>
+
+        </wsdl:port>
+
+    </wsdl:service>
+
+</wsdl:definitions>

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://www.sirajchaudhary.com/banking/account"
+           targetNamespace="http://www.sirajchaudhary.com/banking/account"
+           elementFormDefault="qualified">
+
+    <!-- ==================== Simple Types ==================== -->
+
+    <xs:simpleType name="AccountType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="SAVINGS"/>
+            <xs:enumeration value="CURRENT"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AccountStatus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ACTIVE"/>
+            <xs:enumeration value="INACTIVE"/>
+            <xs:enumeration value="CLOSED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="CurrencyCode">
+        <xs:restriction base="xs:string">
+            <xs:length value="3"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+
+    <!-- ==================== Complex Types ==================== -->
+
+    <xs:complexType name="AccountHolder">
+        <xs:sequence>
+            <xs:element name="customerId" type="xs:string"/>
+            <xs:element name="firstName" type="xs:string"/>
+            <xs:element name="lastName" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="BankAccount">
+        <xs:sequence>
+            <xs:element name="accountNumber" type="xs:string"/>
+            <xs:element name="accountHolder" type="tns:AccountHolder"/>
+            <xs:element name="accountType" type="tns:AccountType"/>
+            <xs:element name="balance" type="xs:decimal"/>
+            <xs:element name="currency" type="tns:CurrencyCode"/>
+            <xs:element name="status" type="tns:AccountStatus"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <!-- ==================== Create Account ==================== -->
+
+    <xs:element name="CreateAccountRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="accountHolder" type="tns:AccountHolder"/>
+                <xs:element name="accountType" type="tns:AccountType"/>
+                <xs:element name="initialDeposit" type="xs:decimal"/>
+                <xs:element name="currency" type="tns:CurrencyCode"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateAccountResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="account" type="tns:BankAccount"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- ==================== Get Account ==================== -->
+
+    <xs:element name="GetAccountRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="accountNumber" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetAccountResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="account" type="tns:BankAccount"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- ==================== Update Account ==================== -->
+
+    <xs:element name="UpdateAccountRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="accountNumber" type="xs:string"/>
+                <xs:element name="accountHolder" type="tns:AccountHolder"/>
+                <xs:element name="accountType" type="tns:AccountType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="UpdateAccountResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="account" type="tns:BankAccount"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- ==================== Close Account ==================== -->
+
+    <xs:element name="CloseAccountRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="accountNumber" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CloseAccountResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="success" type="xs:boolean"/>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- ==================== Search Accounts ==================== -->
+
+    <xs:element name="SearchAccountsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="customerId"
+                            type="xs:string"
+                            minOccurs="0"/>
+
+                <xs:element name="accountType"
+                            type="tns:AccountType"
+                            minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SearchAccountsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="account"
+                            type="tns:BankAccount"
+                            minOccurs="0"
+                            maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- ==================== Get Account Balance ==================== -->
+
+    <xs:element name="GetAccountBalanceRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="accountNumber" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetAccountBalanceResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="accountNumber" type="xs:string"/>
+                <xs:element name="balance" type="xs:decimal"/>
+                <xs:element name="currency" type="tns:CurrencyCode"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- ==================== SOAP Fault ==================== -->
+
+    <xs:element name="AccountNotFoundFault">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="errorCode" type="xs:string"/>
+                <xs:element name="message" type="xs:string"/>
+                <xs:element name="accountNumber" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
